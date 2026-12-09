@@ -140,3 +140,25 @@ if st.session_state.level >= len(puzzles):
         st.rerun()
 
 st.caption("Prototype build • Local demo score only • Not connected to TikTok LIVE or a global leaderboard yet.")
+# SHADOW CODE - LIVE DEMO MODE
+st.markdown("---")
+st.header("🌐 GLOBAL LIVE ARENA")
+st.warning("Demo mode only — not connected to TikTok LIVE.")
+
+if "live_comments" not in st.session_state:
+    st.session_state.live_comments = []
+
+viewer_comment = st.text_input(
+    "Enter a sample viewer comment",
+    placeholder="Example: PLAYER1: A",
+    key="live_demo_comment"
+)
+
+if st.button("SEND DEMO COMMENT"):
+    if viewer_comment.strip():
+        st.session_state.live_comments.append(viewer_comment.strip())
+
+st.subheader("LIVE COMMENT FEED")
+
+for comment in reversed(st.session_state.live_comments[-10:]):
+    st.write("💬 " + comment)
